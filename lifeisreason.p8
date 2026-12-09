@@ -23,8 +23,9 @@ function _draw()
  
  print("x: "..x)
  print("y: "..y) 
- dship()
  print("tick: "..tick)
+ 
+ dship()
  
  if eng == true then
   fship()
@@ -65,9 +66,9 @@ end
    y+=spd
   end
   
-  if btn(⬆️|➡️|⬇️|⬅️) then
+  if btn(⬆️) or btn(⬇️) or btn(⬅️) or btn(➡️) then
    eng = true
-  else  
+  else
    eng = false
   end
  end
