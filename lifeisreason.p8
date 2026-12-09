@@ -4,12 +4,18 @@ __lua__
 function _init()
  x=-1
  y=39
+ 
+ tick = 0
+ tickmax = 25
 end
 
 function _update()
  mship()
  cship()
  
+ tick+=1
+ if tick > tickmax then tick = 0 end
+  
 end
 
 function _draw()
@@ -18,7 +24,10 @@ function _draw()
  print(x)
  print(y) 
  dship()
- dstars()
+ 
+ if tick == tickmax then 
+  dstars()
+ end
  
 end
 -->8
