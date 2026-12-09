@@ -7,6 +7,12 @@ function _init()
  x=7
  y=39
  
+ sprw = 8
+ spd = 2
+ eng = false
+ 
+ health = 3
+ 
  tick = 0
  tickmax = 25
 end
@@ -42,10 +48,6 @@ function _draw()
 end
 -->8
 -- ship stuff
-
- sprw = 8
- spd = 2
- eng = false
 
  function dship() --draws
  	s1 = spr(1,x,y)
@@ -112,10 +114,25 @@ rndf = 114
  
  
 -->8
---ui 
+--ui stuff
 
 function dhealth()
- spr(12,117,5)
+ hspr = 12
+  
+ if health == 3 then
+  hspr = 12
+ end
+ 
+ if health == 2 then
+  hspr = 13
+ end
+ 
+ if health == 1 then
+  hspr = 14
+ end
+ 
+  
+ spr(hspr,117,5)
 end
 __gfx__
 00000000000000000000000000000000000000000000000000000000300000b00000000000000000000000000000000000500500009009000080080000000000
