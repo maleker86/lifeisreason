@@ -21,10 +21,10 @@ end
 function _draw()
  cls(1)
  
- print(x)
- print(y) 
+ print("x: "..x)
+ print("y: "..y) 
  dship()
- print(tick)
+ print("tick: "..tick)
  
  if eng == true then
   fship()
