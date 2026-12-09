@@ -3,10 +3,12 @@ version 43
 __lua__
 --main
 
+
 function _init()
  x=7
  y=39
- 
+
+
  sprw = 8
  spd = 2
  eng = false
@@ -20,6 +22,7 @@ end
 function _update()
  mship()
  cship()
+ hship()
  
  tick+=1
  if tick > tickmax then tick = 0 end
@@ -32,10 +35,10 @@ function _draw()
  //print("x: "..x)
  //print("y: "..y) 
  //print("tick: "..tick)
- 
- dhealth()
+ print(health)
  
  dship()
+ dhealth()
  
  if eng == true then
   fship()
@@ -97,6 +100,11 @@ end
   end
  end
  
+ function hship()
+  if btnp(🅾️) or btnp(❎) then 
+   health=-1
+  end
+ end
  
 -->8
 -- enemy stuff
