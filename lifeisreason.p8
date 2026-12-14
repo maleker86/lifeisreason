@@ -10,11 +10,12 @@ function _init()
 
 
  sprw = 8
- spd = 2
+ spd = 2.5
  eng = false
- 
+  
  health = 3
- 
+ hspr = 12
+  
  tick = 0
  tickmax = 25
 end
@@ -23,6 +24,7 @@ function _update()
  mship()
  cship()
  hship()
+ uhealth()
  
  tick+=1
  if tick > tickmax then tick = 0 end
@@ -35,10 +37,13 @@ function _draw()
  //print("x: "..x)
  //print("y: "..y) 
  //print("tick: "..tick)
- print(health)
  
  dship()
  dhealth()
+ 
+ 
+ print(health)
+ print(hspr)
  
  if eng == true then
   fship()
@@ -124,24 +129,23 @@ rndf = 114
 -->8
 --ui stuff
 
-function dhealth()
- hspr = 12
-  
+function uhealth()
+
  if health == 3 then
   hspr = 12
- end
- 
- if health == 2 then
+ elseif health == 2 then
   hspr = 13
- end
- 
- if health == 1 then
+ elseif health <= -1 then
   hspr = 14
  end
  
-  
+end
+
+function dhealth()
  spr(hspr,117,5)
 end
+
+
 __gfx__
 00000000000000000000000000000000000000000000000000000000300000b00000000000000000000000000000000000500500009009000080080000000000
 000000000000000000000000000000000000000000000a0000000aa0003330000000000000000000000882000000000005500550099009900880088000000000
